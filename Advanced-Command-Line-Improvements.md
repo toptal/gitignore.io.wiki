@@ -1,0 +1,42 @@
+### Here are some advanced command line improvements for gitignore.io
+
+#### Command by [@git2samus](https://github.com/git2samus)
+```sh
+function gi() (
+    gi_args=()
+    for arg; do
+        if [[ $arg = -- ]]; then
+            curl_args=("${gi_args[@]}")
+            gi_args=()
+        else
+            gi_args+=("$arg")
+        fi
+    done
+    IFS=,
+    curl "${curl_args[@]}" http://gitignore.io/api/"${gi_args[*]}"
+)
+
+```
+
+  > this allows invocations as the previous but also permits passing arguments to curl like: gi --proxy somewhere:8080 -- linux python
+
+#### Command by [@git2samus](https://github.com/git2samus)
+
+```sh
+if hash curl; then
+    curl "${curl_args[@]}" http://gitignore.io/api/"${gi_args[*]}"
+elif hash wget; then
+    wget -O- "${curl_args[@]}" http://gitignore.io/api/"${gi_args[*]}"
+else
+    echo "please install curl or wget to run this command" >&2
+    exit 1
+fi
+```
+
+  > Adds a check to see if curl or wget is installed.
+
+#### Command by [@GeorgeErickson](https://github.com/GeorgeErickson)
+```sh
+function gi { curl http://www.gitignore.io/api/"$(IFS=, ; echo "$*")"; }
+```
+  > Bash one-liner
