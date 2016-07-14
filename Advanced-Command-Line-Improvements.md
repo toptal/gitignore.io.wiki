@@ -40,3 +40,13 @@ fi
 function gi { curl http://www.gitignore.io/api/"$(IFS=, ; echo "$*")"; }
 ```
   > Bash one-liner
+
+
+#### Command by [@ SantoshSrinivas79](https://github.com/SantoshSrinivas79)
+```sh
+function gi
+  curl -L -s https://www.gitignore.io/api/$argv;
+end
+```
+
+  > Create a file for the function using vim ~/.config/fish/functions/gi.fish and enter the below code
