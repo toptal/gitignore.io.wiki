@@ -50,3 +50,21 @@ end
 ```
 
   > Create a file for the function using vim ~/.config/fish/functions/gi.fish and enter the below code
+
+#### Command by [@ lorenzhs](https://github.com/lorenzhs)
+```zsh
+function gi() { curl -sL https://www.gitignore.io/api/$@ ;}
+
+_gitignoreio_get_command_list() {
+  curl -sL https://www.gitignore.io/api/list | tr "," "\n"
+}
+
+_gitignoreio () {
+  compset -P '*,'
+  compadd -S '' `_gitignoreio_get_command_list`
+}
+
+compdef _gitignoreio gi
+```
+
+  > I just notices that your shell instructions don't include completion.
