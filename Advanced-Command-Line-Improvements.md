@@ -67,4 +67,4 @@ _gitignoreio () {
 compdef _gitignoreio gi
 ```
 
-  > I just notices that your shell instructions don't include completion.
+  > I just noticed that your shell instructions don't include completion.
