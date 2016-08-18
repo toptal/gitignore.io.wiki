@@ -51,7 +51,7 @@ end
 
   > Create a file for the function using vim ~/.config/fish/functions/gi.fish and enter the below code
 
-#### Command by [@ lorenzhs](https://github.com/lorenzhs)
+#### Command from [oh-my-zsh](https://github.com/robbyrussell/oh-my-zsh/blob/master/plugins/gitignore/gitignore.plugin.zsh)
 ```zsh
 function gi() { curl -sL https://www.gitignore.io/api/$@ ;}
 
@@ -67,4 +67,4 @@ _gitignoreio () {
 compdef _gitignoreio gi
 ```
 
-  > I just noticed that your shell instructions don't include completion.
+  > Provides completion for zsh
