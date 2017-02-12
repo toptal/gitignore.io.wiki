@@ -1,4 +1,4 @@
-# System Architecture
+# Continuous Integration
 
 ## Diagram
 ![System Architecture](https://raw.githubusercontent.com/joeblau/gitignore.io/master/wiki/img/system-architecture.png)
