@@ -68,3 +68,11 @@ compdef _gitignoreio gi
 ```
 
   > Provides completion for zsh
+
+#### Command from [@Phoenix09](https://github.com/Phoenix09)
+```sh
+git config --global alias.ignore '!gi() { IFS=","; curl -L -s "https://www.gitignore.io/api/$*" | tee .gitignore;}; gi'
+```
+
+  > Improved git alias  
+  > `tee` to `.gitignore` and accept multiple parameters
