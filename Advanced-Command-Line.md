@@ -69,7 +69,7 @@ compdef _gitignoreio gi
 
 If you want to accelerate the completion, cache the gi command list into a local file works.
 
-```
+```sh
 _gitignoreio_get_command_list() {
     # gi cmd cache file
     cache=~/.config/.gi_cmd_list
