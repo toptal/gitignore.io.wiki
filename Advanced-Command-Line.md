@@ -67,6 +67,27 @@ _gitignoreio () {
 compdef _gitignoreio gi
 ```
 
+If you want to accelerate the completion, cache the gi command list into a local file works.
+
+```
+_gitignoreio_get_command_list() {
+    # gi cmd cache file
+    cache=~/.config/.gi_cmd_list
+    ls cache >/dev/null 2>&1
+    if [[ $? == 0 ]]; then
+        modify=$(date -j -f %c $(stat -x $cache|grep 'Modify: '|awk -F 'Modify: ' '{print $2}') +%s)
+        expire=$(($(date +%s)-$modify))
+        # check update once half a month
+        if [[ expire > 1296000 ]]; then
+            cat $cache
+            exit 0
+        fi
+    fi
+    curl -sL https://www.toptal.com/developers/gitignore/api/list | tr "," "\n" > $cache
+    cat $cache
+}
+``` 
+
   > Provides completion for zsh
 
 #### Command from [@Phoenix09](https://github.com/Phoenix09)
